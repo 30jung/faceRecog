@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>입으로 깨는 블록 게임</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">MediaPipe Face Game</p>
+          <h1>입으로 깨는 블록</h1>
+        </div>
+        <div class="status-pill" id="statusPill">카메라 준비 전</div>
+      </header>
+
+      <main class="stage">
+        <section class="hud">
+          <div class="hud-card">
+            <span>점수</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="hud-card">
+            <span>최고 점수</span>
+            <strong id="bestValue">0</strong>
+          </div>
+          <div class="hud-card">
+            <span>남은 시간</span>
+            <strong id="timeValue">60</strong>
+          </div>
+        </section>
+
+        <section class="game-shell">
+          <video id="cameraVideo" playsinline muted autoplay></video>
+          <canvas id="gameCanvas"></canvas>
+
+          <div class="overlay-screen" id="startOverlay">
+            <div class="panel">
+              <p class="panel-kicker">60초 점수 경쟁형</p>
+              <h2>입으로 블록을 깨보세요</h2>
+              <p class="panel-copy">
+                카메라를 허용하고 얼굴을 화면에 보여주면 입 위치가 표시됩니다. 입으로 떨어지는
+                블록을 터치해 점수를 얻어보세요.
+              </p>
+              <ul class="panel-list">
+                <li>입 중심으로 블록을 터치</li>
+                <li>시간이 지날수록 더 빠르게 떨어짐</li>
+                <li>연속 성공 시 콤보 점수 획득</li>
+              </ul>
+              <button id="startButton" class="primary-btn">카메라 시작</button>
+              <p class="hint-text">Chrome / Edge 최신 버전에서 가장 안정적으로 동작합니다.</p>
+            </div>
+          </div>
+
+          <div class="overlay-screen hidden" id="resultOverlay">
+            <div class="panel result-panel">
+              <p class="panel-kicker">RESULT</p>
+              <h2>게임 종료</h2>
+              <div class="result-stats">
+                <div>
+                  <span>최종 점수</span>
+                  <strong id="finalScore">0</strong>
+                </div>
+                <div>
+                  <span>최고 점수</span>
+                  <strong id="finalBest">0</strong>
+                </div>
+                <div>
+                  <span>최대 콤보</span>
+                  <strong id="finalCombo">0</strong>
+                </div>
+              </div>
+              <button id="restartButton" class="primary-btn">다시하기</button>
+            </div>
+          </div>
+
+          <div class="message-box" id="messageBox">
+            카메라를 허용하면 게임이 시작됩니다.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="./game.js"></script>
+  </body>
+</html>
